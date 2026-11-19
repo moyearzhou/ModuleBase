@@ -69,3 +69,9 @@ flutter test test/l10n/module_base_localizations_test.dart test/screen_density/l
 本机开发在当前测试根工程的 `pubspec_overrides.yaml` 指向本地 Neatly；宿主集成时同时 override 本地 `module_base` 和 `neatly`。本地覆盖文件和包含本机路径的 lock 变更不提交，本次不发布 Pub 包。
 
 `lib/main.dart` 提供中英文切换、计数器、弹窗和选择面板演示；语言切换由演示宿主管理。
+
+## 共用 Telemetry（开发分支）
+
+`packages/neatly_telemetry`包含同一份队列、隐私、脱敏和发送实现，不依赖本包的UI/设备插件。原`utils/telemetry`路径继续导出共享类型，`Telemetry.instance`保留Zotpaper默认Supabase和上下文。
+
+正式子包通过`https://pub.zotpaper.cn`消费；开发时在忽略的`pubspec_overrides.yaml`将`neatly_telemetry`指向子包，不能提交本机路径或含override的lock变更。子包正式发布后再更新可发布的hosted lock。

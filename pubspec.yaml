@@ -23,6 +23,9 @@ environment:
   sdk: '>=3.4.0 <4.0.0'
 
 dependencies:
+  neatly_telemetry:
+    hosted: https://pub.zotpaper.cn
+    version: ^0.1.0
   flutter:
     sdk: flutter
 
