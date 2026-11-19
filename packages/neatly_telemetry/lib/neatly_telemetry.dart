@@ -6,3 +6,4 @@ export 'src/telemetry_queue.dart';
 export 'src/telemetry_record.dart';
 export 'src/telemetry_sanitizer.dart';
 export 'src/telemetry_sender.dart';
+export 'src/openobserve_sender.dart';
