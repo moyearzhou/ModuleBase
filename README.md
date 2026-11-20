@@ -72,6 +72,14 @@ flutter test test/l10n/module_base_localizations_test.dart test/screen_density/l
 
 ## 共用 Telemetry（开发分支）
 
-`packages/neatly_telemetry`包含同一份队列、隐私、脱敏和发送实现，不依赖本包的UI/设备插件。原`utils/telemetry`路径继续导出共享类型，`Telemetry.instance`保留Zotpaper默认Supabase和上下文。
+公共队列、隐私、脱敏和发送实现已迁至独立neatly_telemetry仓库，不再内嵌于ModuleBase。原`utils/telemetry`路径继续导出共享类型，`Telemetry.instance`保留Zotpaper默认Supabase和上下文。
 
-正式子包通过`https://pub.zotpaper.cn`消费；开发时在忽略的`pubspec_overrides.yaml`将`neatly_telemetry`指向子包，不能提交本机路径或含override的lock变更。子包正式发布后再更新可发布的hosted lock。
+正式包通过`https://pub.zotpaper.cn`消费；开发时在忽略的`pubspec_overrides.yaml`将`neatly_telemetry`指向独立仓库，不能提交本机路径或含override的lock变更。独立包正式发布后再更新可发布的hosted lock。
+
+## 独立Telemetry SDK
+
+公共核心已迁移至 https://github.com/moyearzhou/neatly_telemetry ，正式包源仍为 https://pub.zotpaper.cn 。ModuleBase保留旧Telemetry/DotTracker/logEvent及默认Supabase包装，核心和厂商映射由独立包维护。新使用方可直接依赖neatly_telemetry，通过SwitchableTelemetrySender选择Supabase、OOS或DualWriteTelemetrySender（OOS主写）。
+
+旧Supabase包装对历史缺失上下文提供兼容回退，完整快照不读取当前账号；事件和日志均写入record_id，目标表需已有对应字段。不会执行DDL。双写的备份是尽力上报，返回值和重试仅以OOS为准，具体语义见独立包README。
+
+本地验证使用忽略的pubspec_overrides.yaml指向独立SDK；不要提交本机路径或用本地path锁文件代替正式hosted消费。私有pub尚未发布新包，产品宿主云控及策略装配本轮未修改。

@@ -3,7 +3,9 @@ import 'package:neatly_telemetry/neatly_telemetry.dart' as core;
 import 'package:module_base/global/global_params.dart';
 import 'package:module_base/files/platform_storage_provider.dart';
 import 'telemetry_supabase_sender.dart';
-export 'package:neatly_telemetry/neatly_telemetry.dart' hide Telemetry;
+export 'package:neatly_telemetry/neatly_telemetry.dart'
+    hide Telemetry, SupabaseTelemetrySender;
+export 'telemetry_supabase_sender.dart';
 
 /// Preserve the legacy singleton and defaults while using the shared core.
 class Telemetry extends core.Telemetry {
