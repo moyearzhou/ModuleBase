@@ -74,4 +74,64 @@ void main() {
     expect(rows.single['app_version'], 'fallback');
     expect(rows.single['network_info'], {'type': 'legacy-network'});
   });
+  test(
+      'legacy wrapper preserves Zotpaper camelCase identity and old row contract',
+      () async {
+    final user = <String, dynamic>{
+      'unique_id': '11111111-2222-3333-4444-555555555555',
+      'zotero_id': '42',
+      'zotero_username': 'legacy-zotero',
+      'userId': 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',
+      'userName': 'legacy-paas',
+    };
+    final app = <String, dynamic>{
+      'version_name': '1.2+3',
+      'version_code': '3',
+      'channel': 'test'
+    };
+    final device = <String, dynamic>{
+      'sdkInt': '35',
+      'base_OS': '',
+      'os': 'android'
+    };
+    final network = <String, dynamic>{'network_type': 'wifi'};
+    Map<String, dynamic>? row;
+    final sender = SupabaseTelemetrySender(
+      insert: (table, value) async {
+        expect(table, 'tracking_events');
+        row = value;
+      },
+      legacyContextProvider: () async =>
+          throw StateError('no replay-time lookup'),
+    );
+    final sanitized =
+        const core.TelemetrySanitizer().sanitize(user).value as Map;
+    final record = core.TelemetryRecord(
+        id: 'stable',
+        type: core.TelemetryRecordType.event,
+        loggedAt: DateTime.utc(2020),
+        createdLocalAt: DateTime.utc(2020),
+        eventName: 'APP_INIT',
+        appVersion: '1.2+3',
+        platform: 'android',
+        userInfo: Map<String, dynamic>.from(sanitized),
+        appInfo: app,
+        deviceInfo: device,
+        networkInfo: network);
+    expect((await sender.send(record)).success, true);
+    expect(row, {
+      'record_id': 'stable',
+      'event_name': 'APP_INIT',
+      'event_description': '',
+      'event_properties': null,
+      'platform': 'android',
+      'app_version': '1.2+3',
+      'uuid': user['unique_id'],
+      'user_info': user,
+      'app_info': app,
+      'device_info': device,
+      'network_info': network,
+      'logged_at': DateTime.utc(2020).toIso8601String(),
+    });
+  });
 }
