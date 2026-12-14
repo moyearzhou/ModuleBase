@@ -50,3 +50,5 @@ app.*.map.json
 
 # FVM Version Cache
 .fvm/
+# Local package development only.
+**/pubspec_overrides.yaml
