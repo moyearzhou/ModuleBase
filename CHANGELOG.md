@@ -1,3 +1,9 @@
+## 1.1.1 — 2026-12-14
+
+* 公共埋点与日志实现改为依赖私有 hosted `neatly_telemetry ^0.1.0`。
+* 保留旧 Telemetry、DotTracker、logEvent 导入和默认 Supabase 包装，兼容 Zotpaper 旧字段、身份快照和载荷默认值。
+* 共享 SDK 提供 OpenObserve、Supabase、运行时 Sender 切换及以 OpenObserve 为主的双写策略，宿主负责装配。
+
 ## 1.1.0 — 2026-11-18
 
 * 使用 ARB + Flutter gen-l10n 生成独立的 ModuleBaseLocalizations，保留旧 AppLocalizations 导入和无 context 语言入口兼容。
