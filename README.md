@@ -14,10 +14,10 @@ dart pub token add https://pub.zotpaper.cn
 dependencies:
   module_base:
     hosted: https://pub.zotpaper.cn
-    version: ^1.0.3
+    version: ^1.1.2
 ```
 
-内部依赖 `neatly ^0.0.5`、`webdav_client ^1.2.3` 也来自同一私有源，其他公开依赖使用原 hosted 来源，无需给消费方开放这两个 Git 仓库。
+内部依赖 `neatly ^0.1.0`、`neatly_telemetry ^0.1.1`、`webdav_client ^1.2.3` 也来自同一私有源，其他公开依赖使用原 hosted 来源，无需给消费方开放这些 Git 仓库。
 
 `1.0.3` 沿用 `v-0.2.3` 的业务行为和资源，并清理发布分析中的未使用代码与冗余判断。包版本独立于 ZotPaper App 版本，Git tag 为 `v-1.0.3`。模块继续保留现有 Flutter module 配置。
 
@@ -66,6 +66,20 @@ flutter gen-l10n
 flutter test test/l10n/module_base_localizations_test.dart test/screen_density/live_surfaces_test.dart
 ```
 
-本机开发在当前测试根工程的 `pubspec_overrides.yaml` 指向本地 Neatly；宿主集成时同时 override 本地 `module_base` 和 `neatly`。本地覆盖文件和包含本机路径的 lock 变更不提交，本次不发布 Pub 包。
+本机开发在当前测试根工程的 `pubspec_overrides.yaml` 指向本地依赖；宿主集成时按需 override 本地 `module_base`、`neatly` 和 `neatly_telemetry`。本地覆盖文件和包含本机路径的 lock 变更不提交；正式发布和验收使用无 override 的干净导出。
 
 `lib/main.dart` 提供中英文切换、计数器、弹窗和选择面板演示；语言切换由演示宿主管理。
+
+## 共用 Telemetry（开发分支）
+
+公共队列、隐私、脱敏和发送实现已迁至独立neatly_telemetry仓库，不再内嵌于ModuleBase。原`utils/telemetry`路径继续导出共享类型，`Telemetry.instance`保留Zotpaper默认Supabase和上下文。
+
+正式包通过`https://pub.zotpaper.cn`消费；开发时在忽略的`pubspec_overrides.yaml`将`neatly_telemetry`指向独立仓库，不能提交本机路径或含override的lock变更。正式消费的lock应将该依赖解析为hosted来源。
+
+## 独立Telemetry SDK
+
+公共核心已迁移至 https://github.com/moyearzhou/neatly_telemetry ，正式包源仍为 https://pub.zotpaper.cn 。ModuleBase保留旧Telemetry/DotTracker/logEvent及默认Supabase包装，核心和厂商映射由独立包维护。新使用方可直接依赖neatly_telemetry，通过SwitchableTelemetrySender选择Supabase、OOS或DualWriteTelemetrySender（OOS主写）。
+
+旧Supabase包装对历史缺失上下文提供兼容回退，完整快照不读取当前账号；事件和日志均写入record_id，目标表需已有对应字段。不会执行DDL。双写的备份是尽力上报，返回值和重试仅以OOS为准，具体语义见独立包README。
+
+本地验证可使用忽略的pubspec_overrides.yaml指向独立SDK；不要提交本机路径或用本地path锁文件代替正式hosted消费。1.1.2依赖共享SDK 0.1.1，发布时先发布SDK，再发布本包。产品宿主云控及策略装配由宿主需求处理。

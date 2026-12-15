@@ -545,10 +545,18 @@ packages:
     dependency: "direct main"
     description:
       name: neatly
-      sha256: e0efa7f5d09e6b34ca6ef8f950e347a92ad1618437fcc87d959d322e3a4c8ed5
+      sha256: "52be9dbc25be01234a588417b60c1f464fe525efc2b9b2ca609bd729d600105c"
       url: "https://pub.zotpaper.cn"
     source: hosted
-    version: "0.0.5"
+    version: "0.1.0"
+  neatly_telemetry:
+    dependency: "direct main"
+    description:
+      name: neatly_telemetry
+      sha256: f93e798dad6319899a18627c7573c47a264d42fbd349e84cb861815d462067fa
+      url: "https://pub.zotpaper.cn"
+    source: hosted
+    version: "0.1.1"
   nested:
     dependency: transitive
     description:

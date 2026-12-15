@@ -18,3 +18,5 @@
 /.flutter-plugins-dependencies
 *.iml
 .DS_Store
+
+/packages/
