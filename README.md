@@ -14,10 +14,10 @@ dart pub token add https://pub.zotpaper.cn
 dependencies:
   module_base:
     hosted: https://pub.zotpaper.cn
-    version: ^1.1.2
+    version: ^1.1.3
 ```
 
-内部依赖 `neatly ^0.1.0`、`neatly_telemetry ^0.1.1`、`webdav_client ^1.2.3` 也来自同一私有源，其他公开依赖使用原 hosted 来源，无需给消费方开放这些 Git 仓库。
+内部依赖 `neatly ^0.1.1`、`neatly_telemetry ^0.1.1`、`webdav_client ^1.2.3` 也来自同一私有源，其他公开依赖使用原 hosted 来源，无需给消费方开放这些 Git 仓库。
 
 `1.0.3` 沿用 `v-0.2.3` 的业务行为和资源，并清理发布分析中的未使用代码与冗余判断。包版本独立于 ZotPaper App 版本，Git tag 为 `v-1.0.3`。模块继续保留现有 Flutter module 配置。
 
